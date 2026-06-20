@@ -1,0 +1,150 @@
+.market-depth {
+  flex: 0 0 auto;
+  max-height: 340px;
+}
+
+.depth-symbol {
+  font-size: 13px;
+  color: var(--accent-blue);
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+}
+
+.depth-content {
+  padding: 8px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.depth-header-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px 8px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  border-bottom: 1px solid rgba(42, 52, 112, 0.3);
+}
+
+.depth-header-row span:last-child {
+  text-align: right;
+}
+
+.depth-asks,
+.depth-bids {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.depth-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px 8px;
+  font-size: 12px;
+  font-family: 'Courier New', monospace;
+  z-index: 1;
+}
+
+.depth-row .depth-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  opacity: 0.2;
+  z-index: -1;
+  transition: width 0.2s ease;
+}
+
+.depth-row.ask .depth-bar {
+  background: var(--accent-red);
+}
+
+.depth-row.bid .depth-bar {
+  background: var(--accent-green);
+}
+
+.depth-row .depth-price {
+  font-weight: bold;
+}
+
+.depth-row.ask .depth-price {
+  color: var(--accent-red);
+}
+
+.depth-row.bid .depth-price {
+  color: var(--accent-green);
+}
+
+.depth-row .depth-volume {
+  text-align: right;
+  color: var(--text-secondary);
+}
+
+.depth-spread {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 8px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 4px;
+  margin: 4px 0;
+}
+
+.spread-label {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.spread-price {
+  font-size: 13px;
+  font-weight: bold;
+  font-family: 'Courier New', monospace;
+}
+
+.spread-price.ask {
+  color: var(--accent-red);
+}
+
+.spread-price.bid {
+  color: var(--accent-green);
+}
+
+.depth-current {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px;
+  background: linear-gradient(90deg, rgba(0, 212, 255, 0.1), rgba(0, 212, 255, 0.05));
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  border-radius: 6px;
+}
+
+.current-price {
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--accent-blue);
+  font-family: 'Courier New', monospace;
+  text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+}
+
+.current-change {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 1440px) {
+  .market-depth {
+    max-height: 300px;
+  }
+  
+  .current-price {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .market-depth {
+    max-height: none;
+  }
+}

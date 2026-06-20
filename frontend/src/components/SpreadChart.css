@@ -1,0 +1,132 @@
+.spread-chart {
+  flex: 1;
+  min-height: 0;
+}
+
+.chart-legend-toggle {
+  display: flex;
+  gap: 12px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 1px solid transparent;
+  opacity: 0.5;
+}
+
+.legend-item.active {
+  opacity: 1;
+  border-color: var(--etf-color);
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.legend-item:hover {
+  opacity: 0.8;
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--etf-color);
+  box-shadow: 0 0 6px var(--etf-color);
+}
+
+.legend-name {
+  font-size: 12px;
+  color: var(--text-primary);
+}
+
+.chart-stats {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  padding: 12px 16px;
+  background: rgba(0, 0, 0, 0.2);
+  border-bottom: 1px solid rgba(42, 52, 112, 0.3);
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.stat-label {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.stat-value {
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--text-primary);
+  font-family: 'Courier New', monospace;
+}
+
+.stat-value.highlight {
+  color: var(--accent-yellow);
+}
+
+.chart-container {
+  flex: 1;
+  min-height: 0;
+  padding: 8px 16px 16px;
+}
+
+.trend-indicator {
+  height: 2px;
+  width: 100%;
+  transition: background 0.8s ease;
+}
+
+@media (max-width: 1440px) {
+  .chart-stats {
+    gap: 8px;
+    padding: 10px 12px;
+  }
+  
+  .stat-value {
+    font-size: 16px;
+  }
+  
+  .legend-name {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .chart-legend-toggle {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  
+  .legend-item {
+    padding: 3px 8px;
+  }
+  
+  .legend-name {
+    display: none;
+  }
+  
+  .chart-stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .chart-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .stat-value {
+    font-size: 14px;
+  }
+}
